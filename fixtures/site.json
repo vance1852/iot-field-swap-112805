@@ -1,0 +1,25 @@
+{
+  "field": {
+    "id": "F1",
+    "width": 20,
+    "lat": 10,
+    "protected": [
+      9,
+      11
+    ],
+    "access": [
+      "north",
+      "south"
+    ]
+  },
+  "implements": {
+    "rice": {
+      "width": 4,
+      "turn": 3
+    },
+    "veg": {
+      "width": 2,
+      "turn": 2
+    }
+  }
+}

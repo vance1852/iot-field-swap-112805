@@ -1,0 +1,16 @@
+{"cursor": 1, "event": "attach", "values": ["V1", "rice", 1]}
+{"cursor": 2, "event": "lower", "values": ["V1", 1, 10]}
+{"cursor": 3, "event": "trace", "values": ["V1", 1, [2, 8], 0.4]}
+{"cursor": 4, "event": "issued", "values": ["F1", "S1", [2, 6]]}
+{"cursor": 5, "event": "attach", "values": ["V1", "veg", 2]}
+{"cursor": 6, "event": "accepted", "values": ["V1", "A2", "north"]}
+{"cursor": 7, "event": "offline", "values": ["V1", 2]}
+{"cursor": 8, "event": "lower", "values": ["V1", 1, 18]}
+{"cursor": 9, "event": "trace", "values": ["V1", 2, [6, 9], 0.7]}
+{"cursor": 10, "event": "request", "values": ["V2", "north", [7, 9]]}
+{"cursor": 11, "event": "request", "values": ["V3", "south", [13, 16]]}
+{"cursor": 12, "event": "online", "values": ["V1", 2]}
+{"cursor": 13, "event": "readback", "values": ["V1", "A2", "unknown"]}
+{"cursor": 14, "event": "trace", "values": ["V3", 1, [13, 16], 0.1]}
+{"cursor": 15, "event": "lower", "values": ["V3", 1, 21]}
+{"cursor": 16, "event": "field_checked", "values": ["F1", [13, 16]]}
