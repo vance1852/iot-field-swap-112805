@@ -1,0 +1,1034 @@
+{
+  "service": "edge-work-service",
+  "schema_version": "1.0",
+  "input": {
+    "record_count": 16,
+    "cursor_range": [
+      1,
+      16
+    ],
+    "event_kinds": [
+      "accepted",
+      "attach",
+      "field_checked",
+      "issued",
+      "lower",
+      "offline",
+      "online",
+      "readback",
+      "request",
+      "trace"
+    ]
+  },
+  "field": {
+    "id": "F1",
+    "width_m": 20.0,
+    "lat_m": 10.0,
+    "working_domain": [
+      0.0,
+      20.0
+    ],
+    "protected": [
+      [
+        9.0,
+        11.0
+      ]
+    ],
+    "access": [
+      "north",
+      "south"
+    ],
+    "entrances": {
+      "north": {
+        "gate_x": 0.0,
+        "direction": 1,
+        "name": "北入口（x=0 北端地头）",
+        "lift_zone": "LZ-N"
+      },
+      "south": {
+        "gate_x": 20.0,
+        "direction": -1,
+        "name": "南入口（x=20 南端地头）",
+        "lift_zone": "LZ-S"
+      }
+    },
+    "lift_zones": {
+      "LZ-N": {
+        "interval": [
+          0.0,
+          2.0
+        ],
+        "name": "北端升降区（入口转向/下放）"
+      },
+      "LZ-S": {
+        "interval": [
+          18.0,
+          22.0
+        ],
+        "name": "南端升降区（入口转向/下放）"
+      }
+    }
+  },
+  "generation_runs": [
+    {
+      "device": "V1",
+      "generation": 1,
+      "implement": "rice",
+      "implement_width_m": 4.0,
+      "implement_turn_m": 3.0,
+      "attach_source": "attach",
+      "attach_cursor": 1,
+      "lower_cursors": [
+        2,
+        8
+      ],
+      "lower_points_x": [
+        10.0,
+        18.0
+      ],
+      "trace_cursors": [
+        3
+      ],
+      "assignments": [],
+      "readback_status": null,
+      "down_confirmed": true,
+      "down_state": "lower_receipt",
+      "trace_intervals": [
+        [
+          2.0,
+          8.0
+        ]
+      ],
+      "error_bounds": [
+        0.4
+      ]
+    },
+    {
+      "device": "V1",
+      "generation": 2,
+      "implement": "veg",
+      "implement_width_m": 2.0,
+      "implement_turn_m": 2.0,
+      "attach_source": "attach",
+      "attach_cursor": 5,
+      "lower_cursors": [],
+      "lower_points_x": [],
+      "trace_cursors": [
+        9
+      ],
+      "assignments": [
+        "A2"
+      ],
+      "readback_status": "unknown",
+      "down_confirmed": false,
+      "down_state": "readback_unknown",
+      "trace_intervals": [
+        [
+          6.0,
+          9.0
+        ]
+      ],
+      "error_bounds": [
+        0.7
+      ]
+    },
+    {
+      "device": "V3",
+      "generation": 1,
+      "implement": "rice",
+      "implement_width_m": 4.0,
+      "implement_turn_m": 3.0,
+      "attach_source": "device_registry",
+      "attach_cursor": null,
+      "lower_cursors": [
+        15
+      ],
+      "lower_points_x": [
+        21.0
+      ],
+      "trace_cursors": [
+        14
+      ],
+      "assignments": [],
+      "readback_status": null,
+      "down_confirmed": true,
+      "down_state": "lower_receipt",
+      "trace_intervals": [
+        [
+          13.0,
+          16.0
+        ]
+      ],
+      "error_bounds": [
+        0.1
+      ]
+    }
+  ],
+  "scoping_audit": [
+    {
+      "cursor": 1,
+      "device": "V1",
+      "generation": 1,
+      "event": "attach",
+      "detail": "挂接机具 rice（挂接代次 1）",
+      "attribution": "V1#1:rice",
+      "effect": "建立新挂接代次；此后消息一律按自带代次号归链"
+    },
+    {
+      "cursor": 2,
+      "device": "V1",
+      "generation": 1,
+      "event": "lower",
+      "detail": "下放读点 x=10；回放顺序中该车最新挂接代次为 1",
+      "attribution": "V1#1",
+      "effect": "仅作为 V1 代次 1 的实际下放证据"
+    },
+    {
+      "cursor": 5,
+      "device": "V1",
+      "generation": 2,
+      "event": "attach",
+      "detail": "挂接机具 veg（挂接代次 2）",
+      "attribution": "V1#2:veg",
+      "effect": "建立新挂接代次；此后消息一律按自带代次号归链"
+    },
+    {
+      "cursor": 6,
+      "device": "V1",
+      "generation": 2,
+      "event": "accepted",
+      "detail": "指派 A2 经 north 入口接受",
+      "attribution": "V1#2",
+      "effect": "建立入地许可/作业指派与挂接代次的关联"
+    },
+    {
+      "cursor": 8,
+      "device": "V1",
+      "generation": 1,
+      "event": "lower",
+      "detail": "下放读点 x=18；回放顺序中该车最新挂接代次为 2",
+      "attribution": "V1#1",
+      "effect": "仅作为 V1 代次 1 的实际下放证据；不得追加到换挂后代次 2 的覆盖"
+    },
+    {
+      "cursor": 15,
+      "device": "V3",
+      "generation": 1,
+      "event": "lower",
+      "detail": "下放读点 x=21；回放顺序中该车最新挂接代次为 None",
+      "attribution": "V3#1",
+      "effect": "仅作为 V3 代次 1 的实际下放证据"
+    }
+  ],
+  "warnings": [
+    "cursor=8 的 lower 属于旧代次 1，在代次 2 挂接之后才回放到达；已隔离到 V1#1，不向 V1#2 追加覆盖或下放确认"
+  ],
+  "coverage": {
+    "field_id": "F1",
+    "domain": [
+      0.0,
+      20.0
+    ],
+    "protected": [
+      [
+        9.0,
+        11.0
+      ]
+    ],
+    "tiers": {
+      "definite_covered": [
+        [
+          2.4,
+          7.6
+        ],
+        [
+          13.1,
+          15.9
+        ]
+      ],
+      "edge_possible": [
+        [
+          2.0,
+          2.4
+        ],
+        [
+          7.6,
+          8.0
+        ],
+        [
+          13.0,
+          13.1
+        ],
+        [
+          15.9,
+          16.0
+        ]
+      ],
+      "provisional_unconfirmed": [
+        [
+          6.0,
+          9.0
+        ]
+      ],
+      "uncovered": [
+        [
+          0.0,
+          2.0
+        ],
+        [
+          11.0,
+          13.0
+        ],
+        [
+          16.0,
+          20.0
+        ]
+      ]
+    },
+    "gap_segments": [
+      {
+        "interval": [
+          0.0,
+          2.0
+        ],
+        "length_m": 2.0,
+        "status": "no_evidence",
+        "reason": "该段没有任何定位/下放证据，仍有未整过的土"
+      },
+      {
+        "interval": [
+          2.0,
+          2.4
+        ],
+        "length_m": 0.4,
+        "status": "edge_possible",
+        "reason": "仅处于误差界边缘带，可能已覆盖，需单列复核"
+      },
+      {
+        "interval": [
+          7.6,
+          8.0
+        ],
+        "length_m": 0.4,
+        "status": "edge_and_provisional",
+        "reason": "既是误差边缘带，下放状态又未证实，按未确定覆盖处理"
+      },
+      {
+        "interval": [
+          8.0,
+          9.0
+        ],
+        "length_m": 1.0,
+        "status": "provisional_unconfirmed",
+        "reason": "中线有连续记录，但本代次下放状态未证实（读回 unknown/无 lower）"
+      },
+      {
+        "interval": [
+          11.0,
+          13.0
+        ],
+        "length_m": 2.0,
+        "status": "no_evidence",
+        "reason": "该段没有任何定位/下放证据，仍有未整过的土"
+      },
+      {
+        "interval": [
+          13.0,
+          13.1
+        ],
+        "length_m": 0.1,
+        "status": "edge_possible",
+        "reason": "仅处于误差界边缘带，可能已覆盖，需单列复核"
+      },
+      {
+        "interval": [
+          15.9,
+          16.0
+        ],
+        "length_m": 0.1,
+        "status": "edge_possible",
+        "reason": "仅处于误差界边缘带，可能已覆盖，需单列复核"
+      },
+      {
+        "interval": [
+          16.0,
+          20.0
+        ],
+        "length_m": 4.0,
+        "status": "no_evidence",
+        "reason": "该段没有任何定位/下放证据，仍有未整过的土"
+      }
+    ],
+    "trace_details": [
+      {
+        "cursor": 3,
+        "device": "V1",
+        "generation": 1,
+        "implement_id": "rice",
+        "width": 4.0,
+        "turn": 3.0,
+        "nominal": [
+          2.0,
+          8.0
+        ],
+        "error": 0.4,
+        "core": [
+          2.4,
+          7.6
+        ],
+        "edge": [
+          [
+            2.0,
+            2.4
+          ],
+          [
+            7.6,
+            8.0
+          ]
+        ],
+        "down_confirmed": true,
+        "down_state": "lower_receipt",
+        "tier": "confirmed",
+        "area_nominal": 24.0,
+        "area_definite": 20.8,
+        "protected_hits": []
+      },
+      {
+        "cursor": 9,
+        "device": "V1",
+        "generation": 2,
+        "implement_id": "veg",
+        "width": 2.0,
+        "turn": 2.0,
+        "nominal": [
+          6.0,
+          9.0
+        ],
+        "error": 0.7,
+        "core": [
+          6.7,
+          8.3
+        ],
+        "edge": [],
+        "down_confirmed": false,
+        "down_state": "readback_unknown",
+        "tier": "provisional",
+        "area_nominal": 6.0,
+        "area_definite": 3.2,
+        "protected_hits": [
+          [
+            9.0,
+            9.0
+          ]
+        ]
+      },
+      {
+        "cursor": 14,
+        "device": "V3",
+        "generation": 1,
+        "implement_id": "rice",
+        "width": 4.0,
+        "turn": 3.0,
+        "nominal": [
+          13.0,
+          16.0
+        ],
+        "error": 0.1,
+        "core": [
+          13.1,
+          15.9
+        ],
+        "edge": [
+          [
+            13.0,
+            13.1
+          ],
+          [
+            15.9,
+            16.0
+          ]
+        ],
+        "down_confirmed": true,
+        "down_state": "lower_receipt",
+        "tier": "confirmed",
+        "area_nominal": 12.0,
+        "area_definite": 11.2,
+        "protected_hits": []
+      }
+    ],
+    "protected_intrusions": [
+      {
+        "cursor": 9,
+        "device": "V1",
+        "generation": 2,
+        "interval": [
+          6.0,
+          9.0
+        ],
+        "protected_overlap": [
+          9.0,
+          9.0
+        ],
+        "severity": "historical_nominal_touch",
+        "note": "记录段名义区间与留种带相交（含端点相接），需核对实际幅宽边缘"
+      }
+    ],
+    "lengths_m": {
+      "domain": 20.0,
+      "protected": 2.0,
+      "definite_covered": 8.0,
+      "edge_possible": 1.0,
+      "provisional": 3.0,
+      "uncovered": 8.0
+    },
+    "areas_m2": {
+      "nominal_corridor_m2": 42.0,
+      "definite_guaranteed_m2": 32.0,
+      "provisional_unconfirmed_m2": 6.0
+    }
+  },
+  "handovers": {
+    "verdicts": [
+      {
+        "check_cursor": 16,
+        "field_id": "F1",
+        "registered_interval": [
+          13.0,
+          16.0
+        ],
+        "registered_area_m2": 12.0,
+        "verdict": "verified",
+        "evidence_chain": [
+          {
+            "kind": "request",
+            "cursor": 11,
+            "device": "V3",
+            "entrance": "south",
+            "interval": [
+              13.0,
+              16.0
+            ],
+            "detail": "按入口 south 登记的现场请求"
+          },
+          {
+            "kind": "trace",
+            "cursor": 14,
+            "device": "V3",
+            "generation": 1,
+            "interval": [
+              13.0,
+              16.0
+            ],
+            "error_bound_m": 0.1,
+            "implement": "rice",
+            "width_m": 4.0,
+            "down_confirmed": true,
+            "down_state": "lower_receipt",
+            "lower_cursors": [
+              15
+            ]
+          },
+          {
+            "kind": "lower_receipt",
+            "cursor": 15,
+            "device": "V3",
+            "generation": 1,
+            "x": 21.0,
+            "detail": "本代次下放回执（实际下放状态证据）"
+          },
+          {
+            "kind": "field_checked",
+            "cursor": 16,
+            "field_id": "F1",
+            "interval": [
+              13.0,
+              16.0
+            ],
+            "detail": "农户交验消息"
+          }
+        ],
+        "matching_traces": [
+          {
+            "cursor": 14,
+            "device": "V3",
+            "generation": 1,
+            "interval": [
+              13.0,
+              16.0
+            ],
+            "core": [
+              13.1,
+              15.9
+            ],
+            "down_confirmed": true,
+            "width_m": 4.0
+          }
+        ],
+        "evidence_interval": [
+          13.0,
+          16.0
+        ],
+        "effective_width_m": 4.0,
+        "evidence_area_nominal_m2": 12.0,
+        "evidence_area_definite_m2": 11.2,
+        "area_ratio": 1.0,
+        "reasons": [
+          "交验消息未带面积，按交验段长度×实际幅宽推算登记面积",
+          "请求—轨迹—下放—交验证据链闭合，证据区间覆盖登记交验段"
+        ],
+        "sign_id": "SIGN-0016"
+      }
+    ],
+    "ledger": [
+      {
+        "sign_id": "SIGN-2026-PRE-01",
+        "field_id": "F1",
+        "interval": [
+          6.0,
+          8.0
+        ],
+        "source": "season-store:2026-previous-shift",
+        "cursor": null,
+        "claimed_area_m2": 4.0,
+        "evidence_cursors": [],
+        "verdict": "signed",
+        "note": "返工前农户已签的蔬菜畦区间 [6,8]（veg 幅宽2 推算 4㎡）；其后 V1 代次2 中线 [6,9] 与其重叠，本签条永久保留并可接返工修订链",
+        "revision_of": null,
+        "superseded_by": null,
+        "season_id": "2027-spring"
+      },
+      {
+        "sign_id": "SIGN-0016",
+        "field_id": "F1",
+        "interval": [
+          13.0,
+          16.0
+        ],
+        "source": "event:cursor-16",
+        "cursor": 16,
+        "claimed_area_m2": 12.0,
+        "evidence_cursors": [
+          11,
+          14,
+          15,
+          16
+        ],
+        "verdict": "verified",
+        "note": "交验消息未带面积，按交验段长度×实际幅宽推算登记面积；请求—轨迹—下放—交验证据链闭合，证据区间覆盖登记交验段",
+        "revision_of": null,
+        "superseded_by": null,
+        "season_id": null
+      }
+    ]
+  },
+  "dispatch": {
+    "holds": [
+      {
+        "plan_id": "S1",
+        "field_id": "F1",
+        "interval": [
+          2.0,
+          6.0
+        ],
+        "cursor": 4,
+        "status": "received_unresolved",
+        "reason": "计划信封已收讫（issued），但没有可关联的实际起止/完工证据",
+        "possible_evidence": [
+          {
+            "cursor": 3,
+            "device": "V1",
+            "generation": 1,
+            "trace_interval": [
+              2.0,
+              8.0
+            ],
+            "overlap": [
+              2.0,
+              6.0
+            ],
+            "down_confirmed": true,
+            "note": "几何重叠但记录未携带计划号，不能证明就是 S1 的实际起止"
+          },
+          {
+            "cursor": 9,
+            "device": "V1",
+            "generation": 2,
+            "trace_interval": [
+              6.0,
+              9.0
+            ],
+            "overlap": [
+              6.0,
+              6.0
+            ],
+            "down_confirmed": false,
+            "note": "几何重叠但记录未携带计划号，不能证明就是 S1 的实际起止"
+          }
+        ]
+      }
+    ],
+    "decisions": [
+      {
+        "cursor": 10,
+        "device": "V2",
+        "entrance": "north",
+        "target_interval": [
+          7.0,
+          9.0
+        ],
+        "bed_id": "B-NARROW-7-9",
+        "decision": "blocked",
+        "eligible": false,
+        "blocking_reasons": [
+          "留种带避让失败：作业幅宽漂移包络 侵入 [8.8, 11.2]（重叠 [8.8, 9.6]）",
+          "旧计划持有区冲突：hold:S1 [1.8, 6.2] 与 入口 north 转向包络（r=2, w/2=1） 重叠"
+        ],
+        "maneuver_check": {
+          "feasible": false,
+          "target": [
+            7.0,
+            9.0
+          ],
+          "device": "V2",
+          "implement_id": "veg",
+          "entrance": "north",
+          "position_error": 0.5,
+          "safety_margin": 0.2,
+          "required_clearance_m": 3.7,
+          "safe_target": [
+            7.0,
+            8.3
+          ],
+          "lift_zone_ok": true,
+          "lift_zone_detail": "入口升降区 LZ-N [0.0, 2.0]（北端升降区（入口转向/下放））覆盖入口转向/下放点",
+          "components": [
+            {
+              "name": "作业幅宽漂移包络",
+              "interval": [
+                6.4,
+                9.6
+              ],
+              "kind": "work"
+            },
+            {
+              "name": "入口 north 转向包络（r=2, w/2=1）",
+              "interval": [
+                0.0,
+                3.7
+              ],
+              "kind": "entry_turn"
+            },
+            {
+              "name": "进场轮迹走廊（机具抬起）",
+              "interval": [
+                0.0,
+                7.0
+              ],
+              "kind": "approach"
+            }
+          ],
+          "conflicts": [
+            {
+              "hazard_id": "protected:0",
+              "hazard_kind": "protected",
+              "hazard_interval": [
+                8.8,
+                11.2
+              ],
+              "component": "作业幅宽漂移包络",
+              "overlap": [
+                8.8,
+                9.6
+              ],
+              "severity": "hard"
+            },
+            {
+              "hazard_id": "hold:S1",
+              "hazard_kind": "hold",
+              "hazard_interval": [
+                1.8,
+                6.2
+              ],
+              "component": "入口 north 转向包络（r=2, w/2=1）",
+              "overlap": [
+                1.8,
+                3.7
+              ],
+              "severity": "hard"
+            }
+          ],
+          "route_crossings": [
+            {
+              "hazard_id": "hold:S1",
+              "hazard_kind": "hold",
+              "hazard_interval": [
+                1.8,
+                6.2
+              ],
+              "component": "进场轮迹走廊（机具抬起）",
+              "overlap": [
+                1.8,
+                6.2
+              ],
+              "severity": "warning"
+            }
+          ],
+          "reasons": [
+            "机动包络与留种带 [8.8, 11.2] 在 作业幅宽漂移包络 相交于 [8.8, 9.6]",
+            "作业/转向包络与旧计划持有区 hold:S1 [1.8, 6.2] 重叠于 [1.8, 3.7]"
+          ],
+          "recommendations": [
+            "不得按原区间排产；应收窄作业端、提高定位精度或改用不侵入留种带的入口/机具",
+            "旧计划实际起止未查清前，禁止安排覆盖该持有区的作业",
+            "进场轮迹经过 hold:S1 [1.8, 6.2]：须保持机具抬起、不得在该区下放，并在调度单注明",
+            "在当前误差界 e=0.5 与余量 0.2 下，可保证不侵带的收窄段为 [7.0, 8.3]"
+          ]
+        },
+        "device_status": {
+          "registered": true,
+          "config_status": "available",
+          "name": "二号补作车",
+          "current_implement": "veg"
+        },
+        "independent_closure": null,
+        "notes": [
+          "机动包络与留种带 [8.8, 11.2] 在 作业幅宽漂移包络 相交于 [8.8, 9.6]",
+          "作业/转向包络与旧计划持有区 hold:S1 [1.8, 6.2] 重叠于 [1.8, 3.7]"
+        ]
+      },
+      {
+        "cursor": 11,
+        "device": "V3",
+        "entrance": "south",
+        "target_interval": [
+          13.0,
+          16.0
+        ],
+        "bed_id": "B-SOUTH-13-16",
+        "decision": "verified_close",
+        "eligible": true,
+        "blocking_reasons": [],
+        "maneuver_check": null,
+        "device_status": {
+          "registered": true,
+          "config_status": "idle_verified",
+          "name": "三号作业车",
+          "current_implement": "rice"
+        },
+        "independent_closure": {
+          "sign_id": "SIGN-0016",
+          "check_cursor": 16,
+          "verified_interval": [
+            13.0,
+            16.0
+          ],
+          "evidence_devices": [
+            "V3"
+          ],
+          "entrance": "south",
+          "summary": "区段 [13.0, 16.0] 已由 V3 经独立入口完成并经农户交验"
+        },
+        "notes": [
+          "该区段已有独立入口的完整进地证据与农户签交验，可直接闭环，不必等待 S1/A2 等未查清事项"
+        ]
+      }
+    ],
+    "schedulable_now": [],
+    "closable_independently": [
+      {
+        "device": "V3",
+        "entrance": "south",
+        "target": [
+          13.0,
+          16.0
+        ],
+        "closure": {
+          "sign_id": "SIGN-0016",
+          "check_cursor": 16,
+          "verified_interval": [
+            13.0,
+            16.0
+          ],
+          "evidence_devices": [
+            "V3"
+          ],
+          "entrance": "south",
+          "summary": "区段 [13.0, 16.0] 已由 V3 经独立入口完成并经农户交验"
+        }
+      }
+    ],
+    "blocked": [
+      {
+        "device": "V2",
+        "entrance": "north",
+        "target": [
+          7.0,
+          9.0
+        ],
+        "reasons": [
+          "留种带避让失败：作业幅宽漂移包络 侵入 [8.8, 11.2]（重叠 [8.8, 9.6]）",
+          "旧计划持有区冲突：hold:S1 [1.8, 6.2] 与 入口 north 转向包络（r=2, w/2=1） 重叠"
+        ]
+      }
+    ],
+    "wait_investigation": [
+      {
+        "plan_id": "S1",
+        "interval": [
+          2.0,
+          6.0
+        ],
+        "reason": "计划信封已收讫（issued），但没有可关联的实际起止/完工证据"
+      }
+    ]
+  },
+  "season": {
+    "season_id": "2027-spring",
+    "field_id": "F1",
+    "carried_from": "2026-shift",
+    "retained_bed_count": 2,
+    "retained_beds": [
+      {
+        "id": "B-NARROW-7-9",
+        "interval": [
+          7,
+          9
+        ],
+        "crop": "veg",
+        "entrance": "north",
+        "retain": true,
+        "status": "pending_supplement",
+        "note": "新季保留的窄菜畦：2026 季 V1 换挂 veg 后中线连续但下放未证实，紧邻留种带 [9,11]"
+      },
+      {
+        "id": "B-SOUTH-13-16",
+        "interval": [
+          13,
+          16
+        ],
+        "crop": "rice",
+        "entrance": "south",
+        "retain": true,
+        "status": "signed_verified",
+        "note": "南入口独立区段，V3 证据链闭合且已农户交验，作为新季茬口保留"
+      }
+    ],
+    "permit_count": 3,
+    "entry_permits": [
+      {
+        "id": "A2-2027",
+        "device": "V1",
+        "entrance": "north",
+        "season": "2027-spring",
+        "status": "renewed_pending_readback",
+        "carried_from_permit": "A2",
+        "note": "由 2026 季 north 指派 A2 续期；V1 机具读回曾为 unknown，启用前须复核"
+      },
+      {
+        "id": "P-N-V2-2027",
+        "device": "V2",
+        "entrance": "north",
+        "season": "2027-spring",
+        "status": "issued",
+        "note": "V2 经 north 补作窄畦 [7,9] 的入地许可，排产前以转向包络核对结论为准"
+      },
+      {
+        "id": "P-S-V3-2027",
+        "device": "V3",
+        "entrance": "south",
+        "season": "2027-spring",
+        "status": "active",
+        "note": "V3 南入口许可，上季 [13,16] 已交验"
+      }
+    ],
+    "device_status": {
+      "V1": {
+        "name": "一号作业车",
+        "status": "needs_readback_check",
+        "current_implement": "veg",
+        "current_generation": 2,
+        "last_assignment": "A2",
+        "readback_status": "unknown",
+        "note": "返网后读回 A2=unknown；晚到 lower cursor=8 属旧代次1，已隔离"
+      },
+      "V2": {
+        "name": "二号补作车",
+        "status": "available",
+        "current_implement": "veg",
+        "current_generation": 1,
+        "default_error_m": 0.5
+      },
+      "V3": {
+        "name": "三号作业车",
+        "status": "idle_verified",
+        "current_implement": "rice",
+        "current_generation": 1,
+        "last_check_cursor": 16
+      }
+    },
+    "open_requests": [
+      {
+        "cursor": 10,
+        "device": "V2",
+        "entrance": "north",
+        "interval": [
+          7,
+          9
+        ],
+        "kind": "supplement_request",
+        "status": "awaiting_turn_clearance_check",
+        "note": "窄畦补作请求，按入口登记"
+      },
+      {
+        "cursor": 11,
+        "device": "V3",
+        "entrance": "south",
+        "interval": [
+          13,
+          16
+        ],
+        "kind": "work_request",
+        "status": "verified_closed",
+        "note": "trace cursor=14 / lower cursor=15 / field_checked cursor=16 证据闭合"
+      }
+    ],
+    "signed_interval_count": 1,
+    "carryover_notes": [
+      "新季保留畦、入地许可、设备状态与交验请求已从 2026 班次接续",
+      "留种带 [9,11] 为不可扰动试验条带，任何补作机动包络不得侵入"
+    ]
+  },
+  "alerts": [
+    {
+      "level": "warning",
+      "code": "generation_scoping",
+      "message": "cursor=8 的 lower 属于旧代次 1，在代次 2 挂接之后才回放到达；已隔离到 V1#1，不向 V1#2 追加覆盖或下放确认"
+    },
+    {
+      "level": "alert",
+      "code": "protected_touch",
+      "message": "cursor=9 V1#2 名义段 [6.0, 9.0] 与留种带相交 [9.0, 9.0]"
+    },
+    {
+      "level": "block",
+      "code": "dispatch_blocked",
+      "message": "V2 经 north 请求 [7.0, 9.0] 被禁止排产：留种带避让失败：作业幅宽漂移包络 侵入 [8.8, 11.2]（重叠 [8.8, 9.6]）；旧计划持有区冲突：hold:S1 [1.8, 6.2] 与 入口 north 转向包络（r=2, w/2=1） 重叠"
+    }
+  ],
+  "conclusions": [
+    "田块 F1 登记横坐标域 [0,20] 米，留种带 [9,11] 禁入；确定覆盖 8 米，边缘可能覆盖 1 米，下放未证实待查 3 米，无证据缺口 8 米。",
+    "畦段 [0,2]（2 米）[no_evidence]：该段没有任何定位/下放证据，仍有未整过的土。",
+    "畦段 [2,2.4]（0.4 米）[edge_possible]：仅处于误差界边缘带，可能已覆盖，需单列复核。",
+    "畦段 [7.6,8]（0.4 米）[edge_and_provisional]：既是误差边缘带，下放状态又未证实，按未确定覆盖处理。",
+    "畦段 [8,9]（1 米）[provisional_unconfirmed]：中线有连续记录，但本代次下放状态未证实（读回 unknown/无 lower）。",
+    "畦段 [11,13]（2 米）[no_evidence]：该段没有任何定位/下放证据，仍有未整过的土。",
+    "畦段 [13,13.1]（0.1 米）[edge_possible]：仅处于误差界边缘带，可能已覆盖，需单列复核。",
+    "畦段 [15.9,16]（0.1 米）[edge_possible]：仅处于误差界边缘带，可能已覆盖，需单列复核。",
+    "畦段 [16,20]（4 米）[no_evidence]：该段没有任何定位/下放证据，仍有未整过的土。",
+    "旧机计划 S1（[2,6]）已收讫但实际起止未查清，该区间列为交叉作业持有区，下一台车不得安排作业重叠。",
+    "补作请求 V2/north/[7,9] 按原区间核对未通过，禁止直接排产：留种带避让失败：作业幅宽漂移包络 侵入 [8.8, 11.2]（重叠 [8.8, 9.6]）；旧计划持有区冲突：hold:S1 [1.8, 6.2] 与 入口 north 转向包络（r=2, w/2=1） 重叠。 当前误差/余量下可改为约束排产段 [7,8.3]，残余边缘段需更高精度定位或人工验土；若先把 S1 与 V1#1 晨班证据显式关联销项，持有区约束可解除。",
+    "V3 经 south 的区段 [13,16] 已凭独立入口证据与农户交验（SIGN-0016）闭环，不必等待整片查清。",
+    "交验 16 段 [13,16] 对账结论：verified（证据面积 12.0 ㎡ / 登记 12.0 ㎡），签条 SIGN-0016 已入追溯账本。",
+    "交验追溯账本共 2 条签区间，历史签条与返工修订均保留。"
+  ]
+}

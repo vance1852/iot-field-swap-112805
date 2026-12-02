@@ -1,0 +1,72 @@
+{
+  "policy": {
+    "default_position_error": 0.5,
+    "safety_margin": 0.2,
+    "use_max_observed_error": true,
+    "require_lift_zone": true,
+    "touch_is_conflict": true,
+    "note": "误差界单位米；安全余量叠加在漂移包络与禁入带 dilation 上；端点相接按冲突保守处理"
+  },
+  "entrances": {
+    "north": {
+      "gate_x": 0.0,
+      "direction": 1,
+      "name": "北入口（x=0 北端地头）",
+      "lift_zone": "LZ-N"
+    },
+    "south": {
+      "gate_x": 20.0,
+      "direction": -1,
+      "name": "南入口（x=20 南端地头）",
+      "lift_zone": "LZ-S"
+    }
+  },
+  "lift_zones": [
+    { "id": "LZ-N", "interval": [0, 2], "name": "北端升降区（入口转向/下放）" },
+    { "id": "LZ-S", "interval": [18, 22], "name": "南端升降区（入口转向/下放）" }
+  ],
+  "devices": {
+    "V1": {
+      "name": "一号作业车",
+      "status": "online",
+      "current_implement": "veg",
+      "current_generation": 2,
+      "capabilities": ["rice", "veg"],
+      "note": "上午 rice 代次1 走 [2,8]；下午换 veg 代次2 走 [6,9]；A2 机具读回 unknown，代次2 无本代次下放回执"
+    },
+    "V2": {
+      "name": "二号补作车",
+      "status": "available",
+      "current_implement": "veg",
+      "current_generation": 1,
+      "default_error": 0.5,
+      "capabilities": ["veg"],
+      "note": "可补作车辆；按 north 入口登记请求 [7,9] 窄畦；本班次无定位观测，误差界取台账保守值"
+    },
+    "V3": {
+      "name": "三号作业车",
+      "status": "idle_verified",
+      "current_implement": "rice",
+      "current_generation": 1,
+      "default_error": 0.1,
+      "capabilities": ["rice"],
+      "note": "经 south 独立入口完成 [13,16]，trace 误差 0.1，下放与农户交验齐全"
+    }
+  },
+  "bed_registry": [
+    {
+      "id": "B-NARROW-7-9",
+      "interval": [7, 9],
+      "entrance": "north",
+      "crop": "veg",
+      "note": "只差很窄的一畦；紧邻留种带 [9,11]，补作前必须核对转向包络"
+    },
+    {
+      "id": "B-SOUTH-13-16",
+      "interval": [13, 16],
+      "entrance": "south",
+      "crop": "rice",
+      "note": "南入口独立区段，V3 已完成并通过农户交验"
+    }
+  ]
+}

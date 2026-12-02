@@ -1,0 +1,134 @@
+{
+  "season_id": "2028-spring",
+  "field_id": "F1",
+  "carried_from": "2027-spring",
+  "retained_beds": [
+    {
+      "id": "B-NARROW-7-9",
+      "interval": [
+        7,
+        9
+      ],
+      "crop": "veg",
+      "entrance": "north",
+      "retain": true,
+      "status": "pending_supplement",
+      "note": "新季保留的窄菜畦：2026 季 V1 换挂 veg 后中线连续但下放未证实，紧邻留种带 [9,11]"
+    },
+    {
+      "id": "B-SOUTH-13-16",
+      "interval": [
+        13,
+        16
+      ],
+      "crop": "rice",
+      "entrance": "south",
+      "retain": true,
+      "status": "signed_verified",
+      "note": "南入口独立区段，V3 证据链闭合且已农户交验，作为新季茬口保留"
+    }
+  ],
+  "entry_permits": [
+    {
+      "id": "A2-2027",
+      "device": "V1",
+      "entrance": "north",
+      "season": "2028-spring",
+      "status": "carried_pending_renewal",
+      "carried_from_permit": "A2-2027",
+      "note": "由 2026 季 north 指派 A2 续期；V1 机具读回曾为 unknown，启用前须复核"
+    },
+    {
+      "id": "P-N-V2-2027",
+      "device": "V2",
+      "entrance": "north",
+      "season": "2028-spring",
+      "status": "carried_pending_renewal",
+      "note": "V2 经 north 补作窄畦 [7,9] 的入地许可，排产前以转向包络核对结论为准",
+      "carried_from_permit": "P-N-V2-2027"
+    },
+    {
+      "id": "P-S-V3-2027",
+      "device": "V3",
+      "entrance": "south",
+      "season": "2028-spring",
+      "status": "carried_pending_renewal",
+      "note": "V3 南入口许可，上季 [13,16] 已交验",
+      "carried_from_permit": "P-S-V3-2027"
+    }
+  ],
+  "device_status": {
+    "V1": {
+      "name": "一号作业车",
+      "status": "needs_readback_check",
+      "current_implement": "veg",
+      "current_generation": 2,
+      "last_assignment": "A2",
+      "readback_status": "unknown",
+      "note": "返网后读回 A2=unknown；晚到 lower cursor=8 属旧代次1，已隔离"
+    },
+    "V2": {
+      "name": "二号补作车",
+      "status": "available",
+      "current_implement": "veg",
+      "current_generation": 1,
+      "default_error_m": 0.5
+    },
+    "V3": {
+      "name": "三号作业车",
+      "status": "idle_verified",
+      "current_implement": "rice",
+      "current_generation": 1,
+      "last_check_cursor": 16
+    }
+  },
+  "acceptance_requests": [
+    {
+      "cursor": 10,
+      "device": "V2",
+      "entrance": "north",
+      "interval": [
+        7,
+        9
+      ],
+      "kind": "supplement_request",
+      "status": "awaiting_turn_clearance_check",
+      "note": "窄畦补作请求，按入口登记"
+    },
+    {
+      "cursor": 11,
+      "device": "V3",
+      "entrance": "south",
+      "interval": [
+        13,
+        16
+      ],
+      "kind": "work_request",
+      "status": "verified_closed",
+      "note": "trace cursor=14 / lower cursor=15 / field_checked cursor=16 证据闭合"
+    }
+  ],
+  "signed_intervals": [
+    {
+      "sign_id": "SIGN-2026-PRE-01",
+      "field_id": "F1",
+      "interval": [
+        6,
+        8
+      ],
+      "source": "season-store:2026-previous-shift",
+      "cursor": null,
+      "claimed_area_m2": 4.0,
+      "evidence_cursors": [],
+      "verdict": "signed",
+      "note": "返工前农户已签的蔬菜畦区间 [6,8]（veg 幅宽2 推算 4㎡）；其后 V1 代次2 中线 [6,9] 与其重叠，本签条永久保留并可接返工修订链",
+      "revision_of": null,
+      "superseded_by": null,
+      "season_id": "2026-shift"
+    }
+  ],
+  "carryover_notes": [
+    "上一季入地许可已带入新季，排产前必须完成续期核验",
+    "设备 V1 上次机具读回为 unknown，新季启用前须先核查实际下放状态"
+  ]
+}
